@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Contact Sage Designs by SMS. Enter your name, phone number and message, then send it straight to my phone.">
+  <meta property="og:title" content="Contact Sage Designs | Send an SMS">
+  <meta property="og:description" content="Send Sage Designs a text message about your next design project.">
+  <meta property="og:type" content="website">
+  <title>Contact | Sage Designs</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f6;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #e6f2f0;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(17,24,39,0.06);
+      --shadow-lg: 0 20px 50px rgba(17,24,39,0.10);
+      --radius: 12px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 24px;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 1.5px; font-size: 13px; }
+    .brand-logo { width: 42px; height: auto; display: block; }
+    .brand i { font-style: normal; color: var(--accent); }
+    .topbar nav { display: flex; gap: 32px; align-items: center; font-size: 14px; color: #374151; }
+    .topbar nav a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600;
+      transition: background .2s ease;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+    .menu { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Type + buttons */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; letter-spacing: -1px; line-height: 1.1; margin: 0; }
+    .eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      transition: all .2s ease; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { border-color: var(--border); color: var(--ink); background: #fff; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Contact page */
+    .contact-page { padding: 72px 0 96px; background: linear-gradient(180deg, #fff 0%, var(--surface) 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; }
+    .contact-copy h1 { font-size: clamp(44px, 6vw, 76px); margin: 16px 0 22px; }
+    .contact-copy h1 em { color: var(--accent); font-style: italic; }
+    .contact-copy > p { color: var(--muted); font-size: 17px; line-height: 1.8; max-width: 470px; }
+    .contact-points { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; max-width: 470px; }
+    .contact-points li { display: flex; gap: 12px; align-items: flex-start; color: #374151; font-size: 15px; }
+    .contact-points svg { flex: 0 0 auto; width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+    .direct-sms {
+      margin-top: 28px; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius);
+      background: #fff; max-width: 470px;
+    }
+    .direct-sms span { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .direct-sms a { display: inline-block; margin-top: 4px; font-size: 20px; font-weight: 700; color: var(--accent); }
+    .direct-sms a:hover { color: var(--accent-dark); }
+
+    /* Form */
+    .form-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 32px; box-shadow: var(--shadow);
+    }
+    .form-card h2 { font-size: 28px; margin-bottom: 6px; }
+    .form-card .form-intro { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .field label .optional { color: var(--muted); font-weight: 400; font-size: 13px; }
+    .field input, .field textarea {
+      width: 100%; padding: 13px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font: inherit; font-size: 15px; background: #fff; color: var(--ink);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field textarea { resize: vertical; min-height: 118px; }
+    .field input:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #b91c1c; }
+    .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+    .field-error { color: #b91c1c; font-size: 13px; margin: 6px 0 0; }
+    .form-submit { width: 100%; margin-top: 4px; }
+    .form-status { margin: 14px 0 0; font-size: 14px; }
+    .form-status.success { color: var(--accent-dark); font-weight: 600; }
+    .form-status.error { color: #b91c1c; font-weight: 600; }
+
+    .fallback {
+      margin-top: 18px; padding: 16px 18px; border: 1px dashed var(--border);
+      border-radius: 10px; background: var(--surface); font-size: 14px; color: #374151;
+    }
+    .fallback[hidden] { display: none; }
+    .fallback strong { color: var(--ink); }
+    .fallback .fallback-msg {
+      margin: 10px 0 0; padding: 12px; border-radius: 8px; background: #fff;
+      border: 1px solid var(--border); font-size: 13px; color: #374151; white-space: pre-wrap;
+    }
+    .fallback-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .fallback-actions .btn { padding: 9px 14px; font-size: 13px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      color: var(--muted); font-size: 13px; flex-wrap: wrap;
+      background: var(--surface);
+    }
+    footer a { color: var(--accent); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; width: 100%; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-copy > p, .contact-points, .direct-sms { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+      .topbar nav.open { display: flex; }
+      .menu { display: block; }
+      .contact-page { padding: 48px 0 70px; }
+      .form-card { padding: 22px; }
+      .form-card h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="Sage Designs home">
+      <img class="brand-logo" src="assets/logo-teal.png" alt="" aria-hidden="true">
+      <span>SAGE <i>DESIGNS</i></span>
+    </a>
+    <button class="menu" id="menu" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Toggle navigation</span></button>
+    <nav id="nav">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a class="nav-cta" href="contact.html" aria-current="page">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Text me directly</p>
+          <h1>Let's talk<br><em>by SMS.</em></h1>
+          <p>Fill in your details and I'll get your message straight on my phone. Your SMS app will open with everything ready — you just tap send, and it comes from your own number.</p>
+          <ul class="contact-points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tell me your name and the best number to reach you on.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Add a short note about your flyer, poster, banner or brand.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Your details are only used to prepare this message — nothing is stored here.</span>
+            </li>
+          </ul>
+          <div class="direct-sms">
+            <span>Prefer to text from your phone?</span>
+            <a href="sms:+233543869785">+233 54 386 9785</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>Send me a text</h2>
+          <p class="form-intro">Fields marked * are required.</p>
+          <form id="smsForm" novalidate>
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Ama Mensah" required aria-describedby="nameError">
+              <p class="field-error" id="nameError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number *</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 054 123 4567" required aria-describedby="phoneHelp phoneError">
+              <p class="hint" id="phoneHelp">Use the number you want me to reply to.</p>
+              <p class="field-error" id="phoneError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="message">What do you need? <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" placeholder="e.g. I need a flyer for my business opening this month." aria-describedby="messageHelp"></textarea>
+              <p class="hint" id="messageHelp">A sentence or two is enough to get started.</p>
+            </div>
+            <button class="btn btn-primary form-submit" type="submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Send SMS
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+            <div class="fallback" id="fallback" hidden>
+              <strong>SMS app didn't open?</strong>
+              <p style="margin:6px 0 0;">Text <a href="sms:+233543869785" style="color:var(--accent);font-weight:600;">+233 54 386 9785</a> and paste the message below.</p>
+              <p class="fallback-msg" id="fallbackMsg"></p>
+              <div class="fallback-actions">
+                <button class="btn btn-outline" type="button" id="copyBtn">Copy message</button>
+                <a class="btn btn-outline" id="whatsappFallback" href="https://wa.me/233543869785" target="_blank" rel="noopener">Send on WhatsApp instead</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Sage Designs. All rights reserved.</span>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const menuButton = document.getElementById("menu");
+  const navigation = document.getElementById("nav");
+  menuButton.addEventListener("click", function () {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const OWNER_NUMBER = "+233543869785";
+  const form = document.getElementById("smsForm");
+  const nameInput = document.getElementById("name");
+  const phoneInput = document.getElementById("phone");
+  const messageInput = document.getElementById("message");
+  const nameError = document.getElementById("nameError");
+  const phoneError = document.getElementById("phoneError");
+  const formStatus = document.getElementById("formStatus");
+  const fallback = document.getElementById("fallback");
+  const fallbackMsg = document.getElementById("fallbackMsg");
+  const copyBtn = document.getElementById("copyBtn");
+  const whatsappFallback = document.getElementById("whatsappFallback");
+
+  function buildMessage(name, phone, message) {
+    let text = "Hi Sage Designs! My name is " + name + ". My phone number is " + phone + ".";
+    if (message) {
+      text += " " + message;
+    }
+    return text;
+  }
+
+  function buildSmsUrl(body) {
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    return "sms:" + OWNER_NUMBER + (isIOS ? "&body=" : "?body=") + encodeURIComponent(body);
+  }
+
+  function clearErrors() {
+    nameError.textContent = "";
+    phoneError.textContent = "";
+    nameInput.removeAttribute("aria-invalid");
+    phoneInput.removeAttribute("aria-invalid");
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearErrors();
+    fallback.hidden = true;
+
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const message = messageInput.value.trim();
+    const digits = phone.replace(/\D/g, "");
+    let firstInvalid = null;
+
+    if (name.length < 2) {
+      nameError.textContent = "Please enter your name.";
+      nameInput.setAttribute("aria-invalid", "true");
+      firstInvalid = firstInvalid || nameInput;
+    }
+    if (digits.length < 7 || digits.length > 15) {
+      phoneError.textContent = "Please enter a valid phone number.";
+      phoneInput.setAttribute("aria-invalid", "true");
+      firstInvalid = firstInvalid || phoneInput;
+    }
+    if (firstInvalid) {
+      formStatus.textContent = "Please check the highlighted fields and try again.";
+      formStatus.className = "form-status error";
+      firstInvalid.focus();
+      return;
+    }
+
+    const body = buildMessage(name, phone, message);
+    fallbackMsg.textContent = body;
+    whatsappFallback.href = "https://wa.me/233543869785?text=" + encodeURIComponent(body);
+    fallback.hidden = false;
+    formStatus.textContent = "Opening your SMS app with the message ready — tap Send there to deliver it to me.";
+    formStatus.className = "form-status success";
+    window.location.href = buildSmsUrl(body);
+  });
+
+  copyBtn.addEventListener("click", async function () {
+    const text = fallbackMsg.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "Copied!";
+    } catch (error) {
+      const range = document.createRange();
+      range.selectNodeContents(fallbackMsg);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyBtn.textContent = "Select and copy";
+    }
+    setTimeout(function () { copyBtn.textContent = "Copy message"; }, 2500);
+  });
+</script>
+</body>
+</html>
